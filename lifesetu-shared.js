@@ -27,7 +27,7 @@ const firebaseConfig = {
 };
 
 const SHARED_GRID_KEY = "lifesetu_shared_grid_v4";
-const NEIGHBOR_RANGE = 2; // e.g., Flat 453 alerts 452 and 451 in same tower
+const NEARBY_RANGE = 2; // e.g., Flat 400 alerts nearby flats 398, 399, 401, 402 in same tower
 
 function nowTime() {
   return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -94,7 +94,7 @@ function playSosSound(mode = "sos") {
       const altFreq = mode === "neighbor" ? 932.33 : 1046.5;
       osc.frequency.setValueAtTime(idx % 2 === 0 ? baseFreq : altFreq, now + offset);
       gain.gain.setValueAtTime(0.001, now + offset);
-      gain.gain.exponentialRampToValueAtTime(mode === "neighbor" ? 0.24 : 0.32, now + offset + 0.03);
+      gain.gain.exponentialRampToValueAtTime(mode === "neighbor" ? 0.26 : 0.32, now + offset + 0.03);
       gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.21);
       osc.connect(gain);
       gain.connect(sharedAudioCtx.destination);
@@ -144,7 +144,7 @@ export function createGridClient(roleKey) {
   let sirenInterval = null;
   let sirenIncidentId = null;
 
-  function isNeighborFlatAlert(inc) {
+  function isNearbyFlatAlert(inc) {
     if (roleKey !== "resident" || !inc) return false;
     const myTower = normalizeTower(state.profile.tower);
     const incTower = normalizeTower(inc.tower);
@@ -155,8 +155,7 @@ export function createGridClient(roleKey) {
     if (myFlatNum === null || incFlatNum === null) return false;
     if (myFlatNum === incFlatNum) return false;
 
-    const diff = incFlatNum - myFlatNum;
-    return diff > 0 && diff <= NEIGHBOR_RANGE;
+    return Math.abs(incFlatNum - myFlatNum) <= NEARBY_RANGE;
   }
 
   function stopSirenLoop() {
@@ -178,7 +177,7 @@ export function createGridClient(roleKey) {
         stopSirenLoop();
         return;
       }
-      if (roleKey === "resident" && !isNeighborFlatAlert(inc)) {
+      if (roleKey === "resident" && !isNearbyFlatAlert(inc)) {
         stopSirenLoop();
         return;
       }
@@ -195,7 +194,7 @@ export function createGridClient(roleKey) {
       if (inc && !inc.medicalAccepted) {
         if (roleKey === "medical" || roleKey === "guard") {
           startSirenLoop(inc.id, "sos");
-        } else if (isNeighborFlatAlert(inc)) {
+        } else if (isNearbyFlatAlert(inc)) {
           startSirenLoop(inc.id, "neighbor");
         }
       }
@@ -269,29 +268,29 @@ export function createGridClient(roleKey) {
       return;
     }
 
-    const neighborAlert = isNeighborFlatAlert(inc);
-    const shouldSound = roleKey === "medical" || roleKey === "guard" || neighborAlert;
+    const nearbyAlert = isNearbyFlatAlert(inc);
+    const shouldSound = roleKey === "medical" || roleKey === "guard" || nearbyAlert;
 
     if (shouldSound) {
       if (inc.medicalAccepted) {
         stopSirenLoop();
       } else {
-        startSirenLoop(inc.id, neighborAlert ? "neighbor" : "sos");
+        startSirenLoop(inc.id, nearbyAlert ? "neighbor" : "sos");
       }
 
       if (inc.id !== lastAlertedIncidentId) {
         lastAlertedIncidentId = inc.id;
-        if (neighborAlert) {
-          const title = `Neighbor SOS — Flat ${inc.flat} (${inc.tower})`;
-          const body = `SOS #${inc.id} active near Flat ${state.profile.flat}.`;
+        if (nearbyAlert) {
+          const title = `Nearby Flat SOS — Flat ${inc.flat} (${inc.tower})`;
+          const body = `SOS #${inc.id} near your Flat ${state.profile.flat}. Please check if you can come assist.`;
           toast(title, body, "warning");
-          fireDesktopNotification(title, body, `lifesetu-neighbor-${inc.id}`);
+          fireDesktopNotification(title, body, `lifesetu-nearby-${inc.id}`);
         } else if (roleKey === "medical" || roleKey === "guard") {
           const title = `SOS #${inc.id} — ${inc.tower}, Flat ${inc.flat}`;
           const body =
             roleKey === "medical"
               ? `Medical response required (${inc.source}).`
-              : `Clear gate, hold lift & dispatch kit (${inc.source}).`;
+              : `Clear gate & hold lift (${inc.source}).`;
           toast(title, body, "danger");
           fireDesktopNotification(title, body, `lifesetu-sos-${inc.id}`);
         }
@@ -416,7 +415,7 @@ export function createGridClient(roleKey) {
     logEvent,
     playSosSound,
     isAudioReady,
-    isNeighborAlertActive: () => isNeighborFlatAlert(state.activeIncident),
+    isNearbyAlertActive: () => isNearbyFlatAlert(state.activeIncident),
     async enableAlertSound() {
       const unlocked = await unlockAudio();
       requestDesktopNotifPermission();
@@ -424,7 +423,7 @@ export function createGridClient(roleKey) {
       if (inc && !inc.medicalAccepted) {
         if (roleKey === "medical" || roleKey === "guard") {
           startSirenLoop(inc.id, "sos");
-        } else if (isNeighborFlatAlert(inc)) {
+        } else if (isNearbyFlatAlert(inc)) {
           startSirenLoop(inc.id, "neighbor");
         } else {
           playSosSound("neighbor");
@@ -519,7 +518,7 @@ export function createGridClient(roleKey) {
 
       await logEvent(
         "REGISTRATION",
-        `${roleKey.toUpperCase()} completed registration (${state.profile.tower} • ${state.profile.flat}).`,
+        `${roleKey.toUpperCase()} registered at ${state.profile.tower} • Flat ${state.profile.flat}.`,
         "success"
       );
     },
@@ -535,7 +534,7 @@ export function createGridClient(roleKey) {
         id,
         source,
         tower: state.profile.tower || "Tower B",
-        flat: state.profile.flat || "453",
+        flat: state.profile.flat || "400",
         triggeredAt: nowTime(),
         secondsRemaining: 45,
         escalated: false,
@@ -549,7 +548,7 @@ export function createGridClient(roleKey) {
         kitDispatchedAt: null
       };
       await logEvent("SOS", `[${id}] SOS triggered via ${source} at ${state.activeIncident.tower}, Flat ${state.activeIncident.flat}.`, "danger");
-      toast(`SOS #${id} Dispatched`, "Alert sent to Medical, Guard & nearby flats.", "danger");
+      toast(`SOS #${id} Dispatched`, "Alert sent with sound to nearby flats, Medical & Guard.", "danger");
     },
     async tickTimer(nextSec) {
       if (!state.activeIncident || state.activeIncident.medicalAccepted) return;
