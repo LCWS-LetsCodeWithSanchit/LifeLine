@@ -114,7 +114,7 @@
       <div class="flex items-center justify-between pb-3 mb-5 border-b border-slate-800">
         <div>
           <span class="font-mono text-[11px] uppercase tracking-wider text-rose-400">Step 2 of 2 • Required</span>
-          <h2 class="text-xl font-extrabold text-white mt-0.5">Flat & Emergency Contact Details</h2>
+          <h2 class="text-xl font-extrabold text-white mt-0.5">Flat &amp; Emergency Contact Details</h2>
         </div>
         <button type="button" id="regLogoutBtn" class="font-mono text-xs text-slate-400 hover:text-rose-400">Log out</button>
       </div>
@@ -122,11 +122,7 @@
       <form id="registrationForm" class="space-y-4">
         <div>
           <label class="block font-mono text-[11px] text-slate-400 mb-1">SOCIETY</label>
-          <select id="regSociety" required class="w-full px-3 py-2 desk-inset text-sm text-white">
-            <option value="Greenwood Heights • Greater Noida">Greenwood Heights • Greater Noida</option>
-            <option value="ATS Paradiso • Sector Chi-04">ATS Paradiso • Sector Chi-04</option>
-            <option value="Jaypee Greens • Knowledge Park">Jaypee Greens • Knowledge Park</option>
-          </select>
+          <select id="regSociety" required class="w-full px-3 py-2 desk-inset text-sm text-white"></select>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -178,7 +174,7 @@
         </div>
 
         <button type="submit" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold">
-          Save & Open SOS Console
+          Save &amp; Open SOS Console
         </button>
       </form>
     </div>
@@ -191,7 +187,7 @@
         <div class="flex items-center gap-3">
           <span class="font-extrabold text-base tracking-tight text-white">LifeSetu</span>
           <span class="font-mono text-[11px] px-2 py-0.5 bg-rose-500/15 text-rose-300 border border-rose-500/30">RESIDENT</span>
-          <span id="headerSocietyLabel" class="text-xs text-slate-400 hidden md:inline">Greenwood Heights • Greater Noida</span>
+          <span id="headerSocietyLabel" class="text-xs text-slate-400 hidden md:inline"></span>
         </div>
         <div class="flex items-center gap-2 text-xs">
           <button type="button" id="soundBtn" class="px-2.5 py-1.5 bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 font-mono text-[11px] font-semibold">
@@ -205,26 +201,26 @@
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 lg:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
       <section class="lg:col-span-8 space-y-6">
-        <!-- NEARBY FLAT SOS BANNER (e.g., Flat 400 triggers -> nearby flats 398, 399, 401, 402 alerted with sound to come assist) -->
+        <!-- NEARBY FLAT SOS BANNER -->
         <div id="nearbyBanner" class="hidden desk-surface p-5 border-amber-500/60 bg-amber-950/20 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-amber-500 text-slate-950">NEARBY FLAT SOS • COME ASSIST</span>
             <span id="nearbyIncId" class="font-mono text-xs text-amber-300">#LS-0000</span>
           </div>
-          <h2 id="nearbyTitle" class="text-base font-extrabold text-white">SOS Alert from Flat 400</h2>
-          <p id="nearbyDesc" class="text-xs text-amber-200/90">
-            Nearby flat alert active with sound so neighboring residents can check in and assist.
-          </p>
+          <h2 id="nearbyTitle" class="text-base font-extrabold text-white">SOS Alert</h2>
+          <p id="nearbyDesc" class="text-xs text-amber-200/90"></p>
         </div>
 
         <div class="desk-surface p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800">
             <div>
               <h2 class="text-base font-bold text-white">Emergency SOS Dispatch</h2>
-              <p class="text-xs text-slate-400">Triggers a society SOS alert from your registered flat and notifies nearby flats (e.g., Flat 400 alerts nearby flats with sound so they can come).</p>
+              <p class="text-xs text-slate-400">Triggers a society SOS alert from your registered flat and notifies nearby flats with sound so neighbors can assist.</p>
             </div>
-            <span id="confirmedLocBadge" class="font-mono text-xs px-2.5 py-1 bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">Tower B • Flat 400</span>
+            <span id="confirmedLocBadge" class="font-mono text-xs px-2.5 py-1 bg-emerald-500/10 text-emerald-300 border border-emerald-500/25"></span>
           </div>
+
+          <div id="societySosNotice" class="hidden mb-4 px-3 py-2 desk-inset border-amber-500/40 text-xs text-amber-300 font-mono"></div>
 
           <div id="standbyPanel" class="flex flex-col sm:flex-row items-center gap-6 py-2">
             <button type="button" id="sosBtn" class="sos-trigger w-36 h-36 shrink-0 flex flex-col items-center justify-center cursor-pointer transition">
@@ -267,7 +263,7 @@
         </div>
 
         <div class="desk-surface p-6">
-          <h3 class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-4">Registered Flat & Contacts</h3>
+          <h3 class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-4">Registered Flat, Contacts &amp; Medical Vault</h3>
           <form id="profileUpdateForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
             <div>
               <label class="block font-mono text-[10px] text-slate-400 mb-1">TOWER</label>
@@ -284,6 +280,26 @@
             <div>
               <label class="block font-mono text-[10px] text-slate-400 mb-1">BACKUP CONTACT</label>
               <input type="text" id="profBackup" required class="w-full px-3 py-2 desk-inset text-white" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] text-slate-400 mb-1">BLOOD GROUP</label>
+              <select id="profBlood" class="w-full px-3 py-2 desk-inset text-white">
+                <option value="O+">O+</option><option value="O-">O-</option><option value="A+">A+</option><option value="A-">A-</option>
+                <option value="B+">B+</option><option value="B-">B-</option><option value="AB+">AB+</option><option value="AB-">AB-</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] text-slate-400 mb-1">ALLERGIES</label>
+              <input type="text" id="profAllergies" placeholder="None reported" class="w-full px-3 py-2 desk-inset text-white" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] text-slate-400 mb-1">NOTES</label>
+              <input type="text" id="profConditions" placeholder="Optional note" class="w-full px-3 py-2 desk-inset text-white" />
+            </div>
+            <div class="flex items-end pb-2">
+              <label class="inline-flex items-center gap-2 text-xs text-emerald-400 cursor-pointer">
+                <input type="checkbox" id="profConsent" class="accent-emerald-500" /> Share medical vault on SOS
+              </label>
             </div>
             <div class="sm:col-span-2 flex justify-end pt-1">
               <button type="submit" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold">Update Details</button>
@@ -303,16 +319,27 @@
   </div>
 
   <script type="module">
-    import { createGridClient } from './lifesetu-shared.js';
+    import { createGridClient, SOCIETIES } from './lifesetu-shared.js';
     const grid = createGridClient('resident');
     let timerRef = null;
+
+    const societySelect = document.getElementById('regSociety');
+    SOCIETIES.forEach((soc) => {
+      const opt = document.createElement('option');
+      opt.value = soc;
+      opt.textContent = soc;
+      societySelect.appendChild(opt);
+    });
 
     function showAuthMsg(msg, ok = false) {
       const el = document.getElementById('authMsg');
       el.textContent = msg;
       el.className = ok
-        ? 'mb-4 px-3 py-2 text-xs font-medium bg-emerald-950/70 border-emerald-500/40 text-emerald-300'
-        : 'mb-4 px-3 py-2 text-xs font-medium bg-rose-950/70 border-rose-500/40 text-rose-300';
+        ? 'mb-4 px-3 py-2 text-xs font-medium border bg-emerald-950/70 border-emerald-500/40 text-emerald-300'
+        : 'mb-4 px-3 py-2 text-xs font-medium border bg-rose-950/70 border-rose-500/40 text-rose-300';
+    }
+    function clearAuthMsg() {
+      document.getElementById('authMsg').classList.add('hidden');
     }
 
     document.getElementById('soundBtn').addEventListener('click', async () => {
@@ -323,16 +350,17 @@
     document.getElementById('goSignup').onclick = () => {
       document.getElementById('signinBox').classList.add('hidden');
       document.getElementById('signupBox').classList.remove('hidden');
-      document.getElementById('authMsg').classList.add('hidden');
+      clearAuthMsg();
     };
     document.getElementById('goSignin').onclick = () => {
       document.getElementById('signupBox').classList.add('hidden');
       document.getElementById('signinBox').classList.remove('hidden');
-      document.getElementById('authMsg').classList.add('hidden');
+      clearAuthMsg();
     };
 
     document.getElementById('signupForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      clearAuthMsg();
       const name = document.getElementById('signupName').value.trim();
       const email = document.getElementById('signupEmail').value.trim();
       const pass = document.getElementById('signupPassword').value;
@@ -351,6 +379,7 @@
 
     document.getElementById('signinForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      clearAuthMsg();
       const email = document.getElementById('signinEmail').value.trim();
       const pass = document.getElementById('signinPassword').value;
       const btn = document.getElementById('signinBtn');
@@ -391,9 +420,13 @@
         tower: document.getElementById('profTower').value.trim(),
         flat: document.getElementById('profFlat').value.trim(),
         primaryContact: document.getElementById('profPrimary').value.trim(),
-        backupContact: document.getElementById('profBackup').value.trim()
+        backupContact: document.getElementById('profBackup').value.trim(),
+        bloodGroup: document.getElementById('profBlood').value,
+        allergies: document.getElementById('profAllergies').value.trim() || 'None reported',
+        conditions: document.getElementById('profConditions').value.trim() || 'None reported',
+        consentEnabled: document.getElementById('profConsent').checked
       });
-      grid.toast('Saved', 'Resident contact details updated.', 'success');
+      grid.toast('Saved', 'Resident details updated.', 'success');
     });
 
     document.getElementById('sosBtn').addEventListener('click', () => grid.triggerSos('Resident SOS Button'));
@@ -405,7 +438,7 @@
     document.getElementById('cancelSosBtn').addEventListener('click', () => grid.closeIncident('Cancelled by Resident'));
 
     async function doLogout() {
-      if (timerRef) clearInterval(timerRef);
+      stopCountdown();
       await grid.logout();
       document.getElementById('residentApp').classList.add('hidden');
       document.getElementById('registrationGate').classList.add('hidden');
@@ -416,6 +449,7 @@
 
     function openRegistrationGate() {
       const st = grid.getState();
+      clearAuthMsg();
       document.getElementById('authGate').classList.add('hidden');
       document.getElementById('residentApp').classList.add('hidden');
       document.getElementById('registrationGate').classList.remove('hidden');
@@ -427,6 +461,7 @@
     }
 
     function openApp() {
+      clearAuthMsg();
       document.getElementById('authGate').classList.add('hidden');
       document.getElementById('registrationGate').classList.add('hidden');
       document.getElementById('residentApp').classList.remove('hidden');
@@ -438,17 +473,45 @@
       else openRegistrationGate();
     }
 
-    function startCountdown() {
-      if (timerRef) clearInterval(timerRef);
-      timerRef = setInterval(async () => {
-        const inc = grid.getState().activeIncident;
-        if (!inc || inc.medicalAccepted) return clearInterval(timerRef);
-        if (inc.secondsRemaining > 0) {
-          await grid.tickTimer(inc.secondsRemaining - 1);
-        } else if (!inc.escalated) {
-          await grid.escalateIncident();
-        }
-      }, 1000);
+    function stopCountdown() {
+      if (timerRef) {
+        clearInterval(timerRef);
+        timerRef = null;
+      }
+    }
+
+    function updateCountdownUI() {
+      const inc = grid.getState().activeIncident;
+      if (!inc || !grid.isOwnActiveIncident()) {
+        stopCountdown();
+        return;
+      }
+      const timerEl = document.getElementById('timerText');
+      if (inc.medicalAccepted) {
+        timerEl.textContent = 'ACK';
+        stopCountdown();
+        return;
+      }
+      const remaining = inc.expiresAtMs
+        ? Math.max(0, Math.ceil((inc.expiresAtMs - Date.now()) / 1000))
+        : 0;
+      timerEl.textContent = `00:${String(remaining).padStart(2, '0')}`;
+      if (remaining <= 0 && !inc.escalated) {
+        stopCountdown();
+        grid.escalateIncident();
+      }
+    }
+
+    function ensureCountdown() {
+      const inc = grid.getState().activeIncident;
+      if (!inc || !grid.isOwnActiveIncident() || inc.medicalAccepted || inc.escalated) {
+        stopCountdown();
+        return;
+      }
+      updateCountdownUI();
+      if (!timerRef) {
+        timerRef = setInterval(updateCountdownUI, 1000);
+      }
     }
 
     function updateSoundButton() {
@@ -463,10 +526,39 @@
       }
     }
 
+    function renderAuditLogs(logs) {
+      const list = document.getElementById('auditList');
+      list.replaceChildren();
+      logs.forEach((l) => {
+        const row = document.createElement('div');
+        row.className = 'py-2.5';
+
+        const header = document.createElement('div');
+        header.className = 'flex justify-between font-mono text-[10px] text-slate-400';
+
+        const actor = document.createElement('span');
+        actor.className = 'text-rose-300 font-bold';
+        actor.textContent = l.actor || 'GRID';
+
+        const time = document.createElement('span');
+        time.textContent = l.time || '';
+
+        header.append(actor, time);
+
+        const msg = document.createElement('div');
+        msg.className = 'text-xs text-slate-200 mt-0.5';
+        msg.textContent = l.message || '';
+
+        row.append(header, msg);
+        list.appendChild(row);
+      });
+    }
+
     function render() {
       const st = grid.getState();
       const inc = st.activeIncident;
       const isNearby = grid.isNearbyAlertActive();
+      const isOwn = grid.isOwnActiveIncident();
       updateSoundButton();
 
       document.getElementById('userBadge').textContent = grid.getUserLabel();
@@ -476,6 +568,10 @@
       document.getElementById('profFlat').value = st.profile.flat || '';
       document.getElementById('profPrimary').value = st.profile.primaryContact || '';
       document.getElementById('profBackup').value = st.profile.backupContact || '';
+      document.getElementById('profBlood').value = st.profile.bloodGroup || 'B+';
+      document.getElementById('profAllergies').value = st.profile.allergies || '';
+      document.getElementById('profConditions').value = st.profile.conditions || '';
+      document.getElementById('profConsent').checked = st.profile.consentEnabled !== false;
 
       const banner = document.getElementById('nearbyBanner');
       banner.classList.toggle('hidden', !isNearby);
@@ -487,35 +583,39 @@
           : `Active SOS in nearby Flat ${inc.flat} near your Flat ${st.profile.flat}. Alert sound active so nearby residents can come assist.`;
       }
 
-      document.getElementById('standbyPanel').classList.toggle('hidden', Boolean(inc));
-      document.getElementById('activePanel').classList.toggle('hidden', !inc);
+      const otherNotice = document.getElementById('societySosNotice');
+      if (inc && !isOwn) {
+        otherNotice.textContent = `Active Society SOS #${inc.id} at ${inc.tower} • Flat ${inc.flat} (${inc.medicalAccepted ? 'Medical Accepted' : 'Dispatch Live'})`;
+        otherNotice.classList.remove('hidden');
+      } else {
+        otherNotice.classList.add('hidden');
+      }
 
-      if (inc) {
+      document.getElementById('standbyPanel').classList.toggle('hidden', isOwn);
+      document.getElementById('activePanel').classList.toggle('hidden', !isOwn);
+
+      if (isOwn && inc) {
         document.getElementById('incIdText').textContent = `#${inc.id}`;
-        document.getElementById('timerText').textContent = inc.medicalAccepted
-          ? 'ACK'
-          : `00:${String(inc.secondsRemaining).padStart(2, '0')}`;
         document.getElementById('coordStatusText').textContent = inc.medicalAccepted
           ? `Acknowledged by ${inc.medicalStaffName}`
           : inc.escalated
             ? 'Escalated to backup contact'
             : 'SOS active on grid';
-        if (!inc.medicalAccepted && !inc.escalated) startCountdown();
+        document.getElementById('timeoutBtn').classList.toggle('hidden', inc.medicalAccepted || inc.escalated);
+        ensureCountdown();
+        if (inc.escalated && !inc.medicalAccepted) {
+          document.getElementById('timerText').textContent = '00:00';
+        }
+      } else {
+        stopCountdown();
       }
 
-      document.getElementById('auditList').innerHTML = st.auditLogs.map((l) => `
-        <div class="py-2.5">
-          <div class="flex justify-between font-mono text-[10px] text-slate-400">
-            <span class="text-rose-300 font-bold">${l.actor}</span>
-            <span>${l.time}</span>
-          </div>
-          <div class="text-xs text-slate-200 mt-0.5">${l.message}</div>
-        </div>
-      `).join('');
+      renderAuditLogs(st.auditLogs);
     }
 
     grid.onStateChange(render);
-    grid.initAuth((user) => {
+    grid.initAuth((user, errMsg) => {
+      if (errMsg) showAuthMsg(errMsg);
       if (user) routeAfterAuth();
     });
   </script>
