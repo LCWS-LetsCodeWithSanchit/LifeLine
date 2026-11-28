@@ -20,8 +20,6 @@
 </head>
 <body class="min-h-screen bg-[#0b0f19] text-gray-200 antialiased">
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
-
-  <!-- GUARD AUTH -->
   <div id="authGate" class="min-h-screen flex flex-col justify-center px-4 py-10">
     <div class="w-full max-w-md mx-auto">
       <div class="mb-6 pb-4 border-b border-slate-800 flex items-baseline justify-between">
@@ -29,14 +27,14 @@
           <p class="font-mono text-[11px] uppercase tracking-widest text-amber-400">Gate & Keyholder Desk</p>
           <h1 class="text-2xl font-extrabold tracking-tight text-white mt-0.5">LifeSetu Guard</h1>
         </div>
-        <span class="font-mono text-xs text-slate-500">GRD-01</span>
+    
       </div>
 
       <div class="desk-surface p-6">
         <div id="authMsg" class="hidden mb-4 px-3 py-2 text-xs font-medium bg-rose-950/70 border border-rose-500/40 text-rose-300"></div>
 
         <div id="signinBox">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-4">Guard desk sign in</h2>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-4">Sign In</h2>
           <form id="signinForm" class="space-y-3.5">
             <div>
               <label class="block font-mono text-[11px] text-slate-400 mb-1">EMAIL</label>
@@ -49,8 +47,8 @@
             <button type="submit" id="signinBtn" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold">Sign In</button>
           </form>
           <p class="mt-4 pt-3 border-t border-slate-800/80 text-xs text-slate-400 flex items-center justify-between">
-            <span>New shift guard?</span>
-            <button type="button" id="goSignup" class="text-amber-400 font-semibold hover:underline">Register post</button>
+            <span>Don't have a account?</span>
+            <button type="button" id="goSignup" class="text-amber-400 font-semibold hover:underline">Create Account</button>
           </p>
         </div>
 
@@ -59,7 +57,7 @@
           <form id="signupForm" class="space-y-3.5">
             <div>
               <label class="block font-mono text-[11px] text-slate-400 mb-1">FULL NAME</label>
-              <input type="text" id="signupName" required placeholder="Shift guard name" class="w-full px-3 py-2 desk-inset text-sm text-white" />
+              <input type="text" id="signupName" required placeholder="Guard Name" class="w-full px-3 py-2 desk-inset text-sm text-white" />
             </div>
             <div>
               <label class="block font-mono text-[11px] text-slate-400 mb-1">EMAIL</label>
@@ -69,10 +67,10 @@
               <label class="block font-mono text-[11px] text-slate-400 mb-1">PASSWORD</label>
               <input type="password" id="signupPassword" required minlength="6" placeholder="At least 6 characters" class="w-full px-3 py-2 desk-inset text-sm text-white" />
             </div>
-            <button type="submit" id="signupBtn" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold">Continue to Post Setup</button>
+            <button type="submit" id="signupBtn" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold">Continue</button>
           </form>
           <p class="mt-4 pt-3 border-t border-slate-800/80 text-xs text-slate-400 flex items-center justify-between">
-            <span>Already registered?</span>
+            <span>Already Registered?</span>
             <button type="button" id="goSignin" class="text-amber-400 font-semibold hover:underline">Sign in</button>
           </p>
         </div>
@@ -86,7 +84,7 @@
       <div class="flex items-center justify-between pb-3 mb-5 border-b border-slate-800">
         <div>
           <span class="font-mono text-[11px] uppercase tracking-wider text-amber-400">Required Setup</span>
-          <h2 class="text-xl font-extrabold text-white mt-0.5">Gate Post & Key Locker</h2>
+          <h2 class="text-xl font-extrabold text-white mt-0.5">Gate Post</h2>
         </div>
         <button type="button" id="regLogoutBtn" class="font-mono text-xs text-slate-400 hover:text-rose-400">Log out</button>
       </div>
@@ -95,24 +93,24 @@
         <div>
           <label class="block font-mono text-[11px] text-slate-400 mb-1">SOCIETY</label>
           <select id="regSociety" required class="w-full px-3 py-2 desk-inset text-sm text-white">
-            <option value="Greenwood Heights • Greater Noida">Greenwood Heights • Greater Noida</option>
-            <option value="ATS Paradiso • Sector Chi-04">ATS Paradiso • Sector Chi-04</option>
-            <option value="Jaypee Greens • Knowledge Park">Jaypee Greens • Knowledge Park</option>
+            <option value="Rosewood Apartments , New Delhi">Rosewood Apartments , New Delhi</option>
+            <option value="Pocket A • New Delhi">Pocket A • New Delhi</option>
+            <option value="Sector 13 • Dwarka">Sector 13 • Dwarka</option>
           </select>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block font-mono text-[11px] text-slate-400 mb-1">GATE / TOWER</label>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">GATE</label>
             <input type="text" id="regTower" required placeholder="Main Gate" class="w-full px-3 py-2 desk-inset text-sm text-white" />
           </div>
           <div>
-            <label class="block font-mono text-[11px] text-slate-400 mb-1">DESK / LOCKER ID</label>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">Employee Id</label>
             <input type="text" id="regFlat" required placeholder="Gate-01" class="w-full px-3 py-2 desk-inset text-sm text-white" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block font-mono text-[11px] text-slate-400 mb-1">GUARD DESK PHONE</label>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">GUARD PHONE</label>
             <input type="text" id="regPrimary" required placeholder="+91 ..." class="w-full px-3 py-2 desk-inset text-sm text-white" />
           </div>
           <div>
@@ -155,7 +153,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="font-mono text-[10px] uppercase tracking-wider text-amber-300">Active Dispatch</span>
-              <span id="sirenStateTag" class="font-mono text-[10px] px-2 py-0.5 bg-rose-500/15 text-rose-300 border border-rose-500/30">ALARM LOOPING</span>
+              <span id="sirenStateTag" class="font-mono text-[10px] px-2 py-0.5 bg-rose-500/15 text-rose-300 border border-rose-500/30">ALARM</span>
               <span id="medAcceptedTag" class="hidden font-mono text-[10px] px-2 py-0.5 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">MEDICAL ACCEPTED</span>
             </div>
             <h2 id="opsLocText" class="text-xl font-extrabold text-white mt-1">Tower B • Flat B-402</h2>
@@ -168,7 +166,7 @@
             <div>
               <div class="font-mono text-[10px] text-slate-400">01 / GATE</div>
               <div class="text-sm font-bold text-white mt-1">Clear Main Gate</div>
-              <p class="text-xs text-slate-400 mt-1">Open entry boom and route ambulance lane.</p>
+              <p class="text-xs text-slate-400 mt-1">Open entry gate and route ambulance lane.</p>
             </div>
             <button type="button" id="gateBtn" class="mt-4 w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Clear Main Gate</button>
           </div>
