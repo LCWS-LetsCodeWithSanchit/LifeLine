@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeSetu — Resident Desk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #e5e7eb;
+      font-family: 'Inter', sans-serif;
+    }
+    .desk-surface {
+      background: #101624;
+      border: 1px solid #1e293b;
+    }
+    .desk-inset {
+      background: #0c111c;
+      border: 1px solid #192234;
+    }
+    .sos-trigger {
+      background: #b91c1c;
+      border: 2px solid #f87171;
+      box-shadow: 0 0 0 6px rgba(185, 28, 28, 0.16);
+    }
+    .sos-trigger:hover {
+      background: #dc2626;
+    }
+    .sos-trigger:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0b0f19] text-gray-200 antialiased">
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
+
+  <!-- RESIDENT AUTH -->
+  <div id="authGate" class="min-h-screen flex flex-col justify-center px-4 py-10">
+    <div class="w-full max-w-md mx-auto">
+      <div class="mb-6 pb-4 border-b border-slate-800 flex items-baseline justify-between">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-rose-400">Resident Access</p>
+          <h1 class="text-2xl font-extrabold tracking-tight text-white mt-0.5">LifeSetu</h1>
+        </div>
+        <span class="font-mono text-xs text-slate-500">RES-01</span>
+      </div>
+
+      <div class="desk-surface p-6">
+        <div id="authMsg" class="hidden mb-4 px-3 py-2 text-xs font-medium border"></div>
+
+        <div id="signinBox">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-4">Sign in to resident account</h2>
+          <form id="signinForm" class="space-y-3.5">
+            <div>
+              <label class="block font-mono text-[11px] text-slate-400 mb-1">EMAIL</label>
+              <input type="email" id="signinEmail" required placeholder="resident@lifesetu.in" class="w-full px-3 py-2 desk-inset text-sm text-white focus:outline-none focus:border-rose-400" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] text-slate-400 mb-1">PASSWORD</label>
+              <input type="password" id="signinPassword" required placeholder="••••••••" class="w-full px-3 py-2 desk-inset text-sm text-white focus:outline-none focus:border-rose-400" />
+            </div>
+            <button type="submit" id="signinBtn" class="w-full py-2.5 bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold tracking-wide">Sign In</button>
+          </form>
+          <p class="mt-4 pt-3 border-t border-slate-800/80 text-xs text-slate-400 flex items-center justify-between">
+            <span>Need an account?</span>
+            <button type="button" id="goSignup" class="text-rose-400 font-semibold hover:underline">Register here</button>
+          </p>
+        </div>
+
+        <div id="signupBox" class="hidden">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-4">Create resident account</h2>
+          <form id="signupForm" class="space-y-3.5">
+            <div>
+              <label class="block font-mono text-[11px] text-slate-400 mb-1">FULL NAME</label>
+              <input type="text" id="signupName" required placeholder="Your full name" class="w-full px-3 py-2 desk-inset text-sm text-white focus:outline-none focus:border-rose-400" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] text-slate-400 mb-1">EMAIL</label>
+              <input type="email" id="signupEmail" required placeholder="you@society.in" class="w-full px-3 py-2 desk-inset text-sm text-white focus:outline-none focus:border-rose-400" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] text-slate-400 mb-1">PASSWORD</label>
+              <input type="password" id="signupPassword" required minlength="6" placeholder="At least 6 characters" class="w-full px-3 py-2 desk-inset text-sm text-white focus:outline-none focus:border-rose-400" />
+            </div>
+            <button type="submit" id="signupBtn" class="w-full py-2.5 bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold">Continue to Flat Setup</button>
+          </form>
+          <p class="mt-4 pt-3 border-t border-slate-800/80 text-xs text-slate-400 flex items-center justify-between">
+            <span>Already registered?</span>
+            <button type="button" id="goSignin" class="text-rose-400 font-semibold hover:underline">Sign in</button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANDATORY RESIDENT REGISTRATION -->
+  <div id="registrationGate" class="hidden min-h-screen flex flex-col justify-center px-4 py-10">
+    <div class="w-full max-w-xl mx-auto desk-surface p-6 sm:p-7">
+      <div class="flex items-center justify-between pb-3 mb-5 border-b border-slate-800">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-rose-400">Step 2 of 2 • Required</span>
+          <h2 class="text-xl font-extrabold text-white mt-0.5">Flat & Emergency Contact Details</h2>
+        </div>
+        <button type="button" id="regLogoutBtn" class="font-mono text-xs text-slate-400 hover:text-rose-400">Log out</button>
+      </div>
+
+      <form id="registrationForm" class="space-y-4">
+        <div>
+          <label class="block font-mono text-[11px] text-slate-400 mb-1">SOCIETY</label>
+          <select id="regSociety" required class="w-full px-3 py-2 desk-inset text-sm text-white">
+            <option value="Greenwood Heights • Greater Noida">Greenwood Heights • Greater Noida</option>
+            <option value="ATS Paradiso • Sector Chi-04">ATS Paradiso • Sector Chi-04</option>
+            <option value="Jaypee Greens • Knowledge Park">Jaypee Greens • Knowledge Park</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">TOWER / BLOCK</label>
+            <input type="text" id="regTower" required placeholder="Tower B" class="w-full px-3 py-2 desk-inset text-sm text-white" />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">FLAT NUMBER</label>
+            <input type="text" id="regFlat" required placeholder="453" class="w-full px-3 py-2 desk-inset text-sm text-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">PRIMARY CONTACT</label>
+            <input type="text" id="regPrimary" required placeholder="Name + phone" class="w-full px-3 py-2 desk-inset text-sm text-white" />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">BACKUP CONTACT</label>
+            <input type="text" id="regBackup" required placeholder="Backup name + phone" class="w-full px-3 py-2 desk-inset text-sm text-white" />
+          </div>
+        </div>
+
+        <div class="desk-inset p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">Medical Vault (Optional)</span>
+            <label class="inline-flex items-center gap-2 text-xs text-emerald-400 cursor-pointer">
+              <input type="checkbox" id="regConsent" checked class="accent-emerald-500" /> Share on SOS
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-mono text-[10px] text-slate-400 mb-1">BLOOD GROUP</label>
+              <select id="regBlood" class="w-full px-2.5 py-2 bg-[#0b0f19] border border-slate-800 text-xs text-white">
+                <option value="O+">O+</option><option value="O-">O-</option><option value="A+">A+</option><option value="A-">A-</option>
+                <option value="B+" selected>B+</option><option value="B-">B-</option><option value="AB+">AB+</option><option value="AB-">AB-</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] text-slate-400 mb-1">ALLERGIES</label>
+              <input type="text" id="regAllergies" placeholder="None" class="w-full px-2.5 py-2 bg-[#0b0f19] border border-slate-800 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] text-slate-400 mb-1">NOTES</label>
+              <input type="text" id="regConditions" placeholder="Optional note" class="w-full px-2.5 py-2 bg-[#0b0f19] border border-slate-800 text-xs text-white" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold">
+          Save & Open SOS Console
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RESIDENT WORKSPACE -->
+  <div id="residentApp" class="hidden min-h-screen flex flex-col">
+    <header class="border-b border-slate-800 bg-[#0d121d] px-4 lg:px-6 py-3">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="font-extrabold text-base tracking-tight text-white">LifeSetu</span>
+          <span class="font-mono text-[11px] px-2 py-0.5 bg-rose-500/15 text-rose-300 border border-rose-500/30">RESIDENT</span>
+          <span id="headerSocietyLabel" class="text-xs text-slate-400 hidden md:inline">Greenwood Heights • Greater Noida</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <button type="button" id="soundBtn" class="px-2.5 py-1.5 bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 font-mono text-[11px] font-semibold">
+            Enable Neighbor Sound
+          </button>
+          <span id="userBadge" class="px-2.5 py-1.5 desk-inset font-mono text-[11px] text-slate-300">Resident</span>
+          <button type="button" id="logoutBtn" class="px-2.5 py-1.5 border border-rose-500/30 text-rose-300 hover:bg-rose-500/10 font-medium">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 lg:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section class="lg:col-span-8 space-y-6">
+        <!-- NEIGHBOR FLAT SOS BANNER (e.g., Flat 453 triggers -> Flats 452 & 451 alerted with sound) -->
+        <div id="neighborBanner" class="hidden desk-surface p-5 border-amber-500/60 bg-amber-950/20 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-amber-500 text-slate-950">NEIGHBOR FLAT SOS</span>
+            <span id="neighborIncId" class="font-mono text-xs text-amber-300">#LS-0000</span>
+          </div>
+          <h2 id="neighborTitle" class="text-base font-extrabold text-white">SOS Alert from Flat 453</h2>
+          <p id="neighborDesc" class="text-xs text-amber-200/90">
+            Adjacent/lower flat alert active with sound for nearby flats.
+          </p>
+        </div>
+
+        <div class="desk-surface p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800">
+            <div>
+              <h2 class="text-base font-bold text-white">Emergency SOS Dispatch</h2>
+              <p class="text-xs text-slate-400">Triggers a society SOS alert from your registered flat and notifies nearby flats (e.g., 453 alerts 452 & 451).</p>
+            </div>
+            <span id="confirmedLocBadge" class="font-mono text-xs px-2.5 py-1 bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">Tower B • Flat 453</span>
+          </div>
+
+          <div id="standbyPanel" class="flex flex-col sm:flex-row items-center gap-6 py-2">
+            <button type="button" id="sosBtn" class="sos-trigger w-36 h-36 shrink-0 flex flex-col items-center justify-center cursor-pointer transition">
+              <span class="text-3xl font-black tracking-tight text-white">SOS</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-rose-100 mt-1">Press Once</span>
+            </button>
+
+            <div class="flex-1 w-full space-y-3">
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Pressing SOS dispatches an active alert with your tower and flat number without extra menus.
+              </p>
+              <div class="desk-inset p-3 flex items-center justify-between gap-3">
+                <span id="voiceStatus" class="font-mono text-[11px] text-slate-400">Voice trigger standby</span>
+                <button type="button" id="voiceSosBtn" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-white shrink-0">Voice SOS</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="activePanel" class="hidden space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="desk-inset p-3">
+                <div class="font-mono text-[10px] text-slate-400">INCIDENT ID</div>
+                <div id="incIdText" class="font-mono text-sm font-bold text-rose-400 mt-1">#LS-0000</div>
+              </div>
+              <div class="desk-inset p-3">
+                <div class="font-mono text-[10px] text-slate-400">ACK COUNTDOWN</div>
+                <div id="timerText" class="font-mono text-xl font-extrabold text-amber-400 mt-0.5">00:45</div>
+                <button type="button" id="timeoutBtn" class="font-mono text-[10px] text-amber-300 underline mt-1">Force timeout escalation</button>
+              </div>
+              <div class="desk-inset p-3">
+                <div class="font-mono text-[10px] text-slate-400">ALERT STATE</div>
+                <div id="coordStatusText" class="text-xs font-semibold text-emerald-300 mt-1">SOS active on grid</div>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="button" id="cancelSosBtn" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">Cancel / Mark Safe</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="desk-surface p-6">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-4">Registered Flat & Contacts</h3>
+          <form id="profileUpdateForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+            <div>
+              <label class="block font-mono text-[10px] text-slate-400 mb-1">TOWER</label>
+              <input type="text" id="profTower" required class="w-full px-3 py-2 desk-inset text-white" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] text-slate-400 mb-1">FLAT</label>
+              <input type="text" id="profFlat" required class="w-full px-3 py-2 desk-inset text-white" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] text-slate-400 mb-1">PRIMARY CONTACT</label>
+              <input type="text" id="profPrimary" required class="w-full px-3 py-2 desk-inset text-white" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] text-slate-400 mb-1">BACKUP CONTACT</label>
+              <input type="text" id="profBackup" required class="w-full px-3 py-2 desk-inset text-white" />
+            </div>
+            <div class="sm:col-span-2 flex justify-end pt-1">
+              <button type="submit" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold">Update Details</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-4 desk-surface p-5 flex flex-col h-[480px]">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-slate-400">Resident Activity Log</h3>
+          <span class="font-mono text-[10px] text-slate-500">LIVE</span>
+        </div>
+        <div id="auditList" class="flex-1 overflow-y-auto divide-y divide-slate-800/80 text-xs"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module">
+    import { createGridClient } from './lifesetu-shared.js';
+    const grid = createGridClient('resident');
+    let timerRef = null;
+
+    function showAuthMsg(msg, ok = false) {
+      const el = document.getElementById('authMsg');
+      el.textContent = msg;
+      el.className = ok
+        ? 'mb-4 px-3 py-2 text-xs font-medium bg-emerald-950/70 border-emerald-500/40 text-emerald-300'
+        : 'mb-4 px-3 py-2 text-xs font-medium bg-rose-950/70 border-rose-500/40 text-rose-300';
+    }
+
+    document.getElementById('soundBtn').addEventListener('click', async () => {
+      await grid.enableAlertSound();
+      grid.toast('Neighbor Sound Enabled', 'Nearby flat SOS audio alerts are active.', 'success');
+    });
+
+    document.getElementById('goSignup').onclick = () => {
+      document.getElementById('signinBox').classList.add('hidden');
+      document.getElementById('signupBox').classList.remove('hidden');
+      document.getElementById('authMsg').classList.add('hidden');
+    };
+    document.getElementById('goSignin').onclick = () => {
+      document.getElementById('signupBox').classList.add('hidden');
+      document.getElementById('signinBox').classList.remove('hidden');
+      document.getElementById('authMsg').classList.add('hidden');
+    };
+
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const pass = document.getElementById('signupPassword').value;
+      const btn = document.getElementById('signupBtn');
+      btn.disabled = true;
+      try {
+        await grid.signUp(name, email, pass);
+        e.target.reset();
+        openRegistrationGate();
+      } catch (err) {
+        showAuthMsg(err.message || 'Sign up failed.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('signinForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('signinEmail').value.trim();
+      const pass = document.getElementById('signinPassword').value;
+      const btn = document.getElementById('signinBtn');
+      btn.disabled = true;
+      try {
+        await grid.signIn(email, pass);
+        e.target.reset();
+        routeAfterAuth();
+      } catch (err) {
+        showAuthMsg(err.message || 'Invalid credentials.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('registrationForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await grid.saveRegistration({
+        society: document.getElementById('regSociety').value,
+        tower: document.getElementById('regTower').value.trim(),
+        flat: document.getElementById('regFlat').value.trim(),
+        primaryContact: document.getElementById('regPrimary').value.trim(),
+        backupContact: document.getElementById('regBackup').value.trim(),
+        bloodGroup: document.getElementById('regBlood').value,
+        allergies: document.getElementById('regAllergies').value.trim() || 'None reported',
+        conditions: document.getElementById('regConditions').value.trim() || 'None reported',
+        consentEnabled: document.getElementById('regConsent').checked
+      });
+      openApp();
+    });
+
+    document.getElementById('profileUpdateForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const st = grid.getState();
+      await grid.saveRegistration({
+        ...st.profile,
+        society: st.society,
+        tower: document.getElementById('profTower').value.trim(),
+        flat: document.getElementById('profFlat').value.trim(),
+        primaryContact: document.getElementById('profPrimary').value.trim(),
+        backupContact: document.getElementById('profBackup').value.trim()
+      });
+      grid.toast('Saved', 'Resident contact details updated.', 'success');
+    });
+
+    document.getElementById('sosBtn').addEventListener('click', () => grid.triggerSos('Resident SOS Button'));
+    document.getElementById('voiceSosBtn').addEventListener('click', () => {
+      document.getElementById('voiceStatus').textContent = 'Trigger heard: "LifeSetu Help"';
+      grid.triggerSos('Voice Trigger');
+    });
+    document.getElementById('timeoutBtn').addEventListener('click', () => grid.escalateIncident());
+    document.getElementById('cancelSosBtn').addEventListener('click', () => grid.closeIncident('Cancelled by Resident'));
+
+    async function doLogout() {
+      if (timerRef) clearInterval(timerRef);
+      await grid.logout();
+      document.getElementById('residentApp').classList.add('hidden');
+      document.getElementById('registrationGate').classList.add('hidden');
+      document.getElementById('authGate').classList.remove('hidden');
+    }
+    document.getElementById('logoutBtn').onclick = doLogout;
+    document.getElementById('regLogoutBtn').onclick = doLogout;
+
+    function openRegistrationGate() {
+      const st = grid.getState();
+      document.getElementById('authGate').classList.add('hidden');
+      document.getElementById('residentApp').classList.add('hidden');
+      document.getElementById('registrationGate').classList.remove('hidden');
+      document.getElementById('regSociety').value = st.society;
+      document.getElementById('regTower').value = st.profile.tower || '';
+      document.getElementById('regFlat').value = st.profile.flat || '';
+      document.getElementById('regPrimary').value = st.profile.primaryContact || '';
+      document.getElementById('regBackup').value = st.profile.backupContact || '';
+    }
+
+    function openApp() {
+      document.getElementById('authGate').classList.add('hidden');
+      document.getElementById('registrationGate').classList.add('hidden');
+      document.getElementById('residentApp').classList.remove('hidden');
+      render();
+    }
+
+    function routeAfterAuth() {
+      if (grid.isRegistrationComplete()) openApp();
+      else openRegistrationGate();
+    }
+
+    function startCountdown() {
+      if (timerRef) clearInterval(timerRef);
+      timerRef = setInterval(async () => {
+        const inc = grid.getState().activeIncident;
+        if (!inc || inc.medicalAccepted) return clearInterval(timerRef);
+        if (inc.secondsRemaining > 0) {
+          await grid.tickTimer(inc.secondsRemaining - 1);
+        } else if (!inc.escalated) {
+          await grid.escalateIncident();
+        }
+      }, 1000);
+    }
+
+    function updateSoundButton() {
+      const btn = document.getElementById('soundBtn');
+      if (!btn) return;
+      if (grid.isAudioReady()) {
+        btn.textContent = 'Neighbor Sound Ready';
+        btn.className = 'px-2.5 py-1.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-mono text-[11px] font-semibold';
+      } else {
+        btn.textContent = 'Enable Neighbor Sound';
+        btn.className = 'px-2.5 py-1.5 bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 font-mono text-[11px] font-semibold';
+      }
+    }
+
+    function render() {
+      const st = grid.getState();
+      const inc = st.activeIncident;
+      const isNeighbor = grid.isNeighborAlertActive();
+      updateSoundButton();
+
+      document.getElementById('userBadge').textContent = grid.getUserLabel();
+      document.getElementById('headerSocietyLabel').textContent = st.society;
+      document.getElementById('confirmedLocBadge').textContent = `${st.profile.tower} • Flat ${st.profile.flat}`;
+      document.getElementById('profTower').value = st.profile.tower || '';
+      document.getElementById('profFlat').value = st.profile.flat || '';
+      document.getElementById('profPrimary').value = st.profile.primaryContact || '';
+      document.getElementById('profBackup').value = st.profile.backupContact || '';
+
+      const banner = document.getElementById('neighborBanner');
+      banner.classList.toggle('hidden', !isNeighbor);
+      if (isNeighbor && inc) {
+        document.getElementById('neighborIncId').textContent = `#${inc.id}`;
+        document.getElementById('neighborTitle').textContent = `SOS Alert from Flat ${inc.flat} (${inc.tower})`;
+        document.getElementById('neighborDesc').textContent = inc.medicalAccepted
+          ? `Medical responder (${inc.medicalStaffName}) has accepted the dispatch for Flat ${inc.flat}.`
+          : `Active SOS in Flat ${inc.flat} near your Flat ${st.profile.flat}. Alert sound active until medical accepts.`;
+      }
+
+      document.getElementById('standbyPanel').classList.toggle('hidden', Boolean(inc));
+      document.getElementById('activePanel').classList.toggle('hidden', !inc);
+
+      if (inc) {
+        document.getElementById('incIdText').textContent = `#${inc.id}`;
+        document.getElementById('timerText').textContent = inc.medicalAccepted
+          ? 'ACK'
+          : `00:${String(inc.secondsRemaining).padStart(2, '0')}`;
+        document.getElementById('coordStatusText').textContent = inc.medicalAccepted
+          ? `Acknowledged by ${inc.medicalStaffName}`
+          : inc.escalated
+            ? 'Escalated to backup contact'
+            : 'SOS active on grid';
+        if (!inc.medicalAccepted && !inc.escalated) startCountdown();
+      }
+
+      document.getElementById('auditList').innerHTML = st.auditLogs.map((l) => `
+        <div class="py-2.5">
+          <div class="flex justify-between font-mono text-[10px] text-slate-400">
+            <span class="text-rose-300 font-bold">${l.actor}</span>
+            <span>${l.time}</span>
+          </div>
+          <div class="text-xs text-slate-200 mt-0.5">${l.message}</div>
+        </div>
+      `).join('');
+    }
+
+    grid.onStateChange(render);
+    grid.initAuth((user) => {
+      if (user) routeAfterAuth();
+    });
+  </script>
+</body>
+</html>
