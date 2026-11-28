@@ -136,7 +136,7 @@
           </div>
           <div>
             <label class="block font-mono text-[11px] text-slate-400 mb-1">FLAT NUMBER</label>
-            <input type="text" id="regFlat" required placeholder="453" class="w-full px-3 py-2 desk-inset text-sm text-white" />
+            <input type="text" id="regFlat" required placeholder="400" class="w-full px-3 py-2 desk-inset text-sm text-white" />
           </div>
         </div>
 
@@ -195,7 +195,7 @@
         </div>
         <div class="flex items-center gap-2 text-xs">
           <button type="button" id="soundBtn" class="px-2.5 py-1.5 bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 font-mono text-[11px] font-semibold">
-            Enable Neighbor Sound
+            Enable Nearby Sound
           </button>
           <span id="userBadge" class="px-2.5 py-1.5 desk-inset font-mono text-[11px] text-slate-300">Resident</span>
           <button type="button" id="logoutBtn" class="px-2.5 py-1.5 border border-rose-500/30 text-rose-300 hover:bg-rose-500/10 font-medium">Log out</button>
@@ -205,15 +205,15 @@
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 lg:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
       <section class="lg:col-span-8 space-y-6">
-        <!-- NEIGHBOR FLAT SOS BANNER (e.g., Flat 453 triggers -> Flats 452 & 451 alerted with sound) -->
-        <div id="neighborBanner" class="hidden desk-surface p-5 border-amber-500/60 bg-amber-950/20 space-y-2">
+        <!-- NEARBY FLAT SOS BANNER (e.g., Flat 400 triggers -> nearby flats 398, 399, 401, 402 alerted with sound to come assist) -->
+        <div id="nearbyBanner" class="hidden desk-surface p-5 border-amber-500/60 bg-amber-950/20 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-amber-500 text-slate-950">NEIGHBOR FLAT SOS</span>
-            <span id="neighborIncId" class="font-mono text-xs text-amber-300">#LS-0000</span>
+            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-amber-500 text-slate-950">NEARBY FLAT SOS • COME ASSIST</span>
+            <span id="nearbyIncId" class="font-mono text-xs text-amber-300">#LS-0000</span>
           </div>
-          <h2 id="neighborTitle" class="text-base font-extrabold text-white">SOS Alert from Flat 453</h2>
-          <p id="neighborDesc" class="text-xs text-amber-200/90">
-            Adjacent/lower flat alert active with sound for nearby flats.
+          <h2 id="nearbyTitle" class="text-base font-extrabold text-white">SOS Alert from Flat 400</h2>
+          <p id="nearbyDesc" class="text-xs text-amber-200/90">
+            Nearby flat alert active with sound so neighboring residents can check in and assist.
           </p>
         </div>
 
@@ -221,9 +221,9 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800">
             <div>
               <h2 class="text-base font-bold text-white">Emergency SOS Dispatch</h2>
-              <p class="text-xs text-slate-400">Triggers a society SOS alert from your registered flat and notifies nearby flats (e.g., 453 alerts 452 & 451).</p>
+              <p class="text-xs text-slate-400">Triggers a society SOS alert from your registered flat and notifies nearby flats (e.g., Flat 400 alerts nearby flats with sound so they can come).</p>
             </div>
-            <span id="confirmedLocBadge" class="font-mono text-xs px-2.5 py-1 bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">Tower B • Flat 453</span>
+            <span id="confirmedLocBadge" class="font-mono text-xs px-2.5 py-1 bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">Tower B • Flat 400</span>
           </div>
 
           <div id="standbyPanel" class="flex flex-col sm:flex-row items-center gap-6 py-2">
@@ -317,7 +317,7 @@
 
     document.getElementById('soundBtn').addEventListener('click', async () => {
       await grid.enableAlertSound();
-      grid.toast('Neighbor Sound Enabled', 'Nearby flat SOS audio alerts are active.', 'success');
+      grid.toast('Nearby Sound Enabled', 'Nearby flat SOS audio alerts are active.', 'success');
     });
 
     document.getElementById('goSignup').onclick = () => {
@@ -455,10 +455,10 @@
       const btn = document.getElementById('soundBtn');
       if (!btn) return;
       if (grid.isAudioReady()) {
-        btn.textContent = 'Neighbor Sound Ready';
+        btn.textContent = 'Nearby Sound Ready';
         btn.className = 'px-2.5 py-1.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-mono text-[11px] font-semibold';
       } else {
-        btn.textContent = 'Enable Neighbor Sound';
+        btn.textContent = 'Enable Nearby Sound';
         btn.className = 'px-2.5 py-1.5 bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 font-mono text-[11px] font-semibold';
       }
     }
@@ -466,7 +466,7 @@
     function render() {
       const st = grid.getState();
       const inc = st.activeIncident;
-      const isNeighbor = grid.isNeighborAlertActive();
+      const isNearby = grid.isNearbyAlertActive();
       updateSoundButton();
 
       document.getElementById('userBadge').textContent = grid.getUserLabel();
@@ -477,14 +477,14 @@
       document.getElementById('profPrimary').value = st.profile.primaryContact || '';
       document.getElementById('profBackup').value = st.profile.backupContact || '';
 
-      const banner = document.getElementById('neighborBanner');
-      banner.classList.toggle('hidden', !isNeighbor);
-      if (isNeighbor && inc) {
-        document.getElementById('neighborIncId').textContent = `#${inc.id}`;
-        document.getElementById('neighborTitle').textContent = `SOS Alert from Flat ${inc.flat} (${inc.tower})`;
-        document.getElementById('neighborDesc').textContent = inc.medicalAccepted
+      const banner = document.getElementById('nearbyBanner');
+      banner.classList.toggle('hidden', !isNearby);
+      if (isNearby && inc) {
+        document.getElementById('nearbyIncId').textContent = `#${inc.id}`;
+        document.getElementById('nearbyTitle').textContent = `SOS Alert from Flat ${inc.flat} (${inc.tower})`;
+        document.getElementById('nearbyDesc').textContent = inc.medicalAccepted
           ? `Medical responder (${inc.medicalStaffName}) has accepted the dispatch for Flat ${inc.flat}.`
-          : `Active SOS in Flat ${inc.flat} near your Flat ${st.profile.flat}. Alert sound active until medical accepts.`;
+          : `Active SOS in nearby Flat ${inc.flat} near your Flat ${st.profile.flat}. Alert sound active so nearby residents can come assist.`;
       }
 
       document.getElementById('standbyPanel').classList.toggle('hidden', Boolean(inc));
