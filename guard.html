@@ -20,14 +20,15 @@
 </head>
 <body class="min-h-screen bg-[#0b0f19] text-gray-200 antialiased">
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
+
   <div id="authGate" class="min-h-screen flex flex-col justify-center px-4 py-10">
     <div class="w-full max-w-md mx-auto">
       <div class="mb-6 pb-4 border-b border-slate-800 flex items-baseline justify-between">
         <div>
-          <p class="font-mono text-[11px] uppercase tracking-widest text-amber-400">Gate & Keyholder Desk</p>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-amber-400">Gate &amp; Keyholder Desk</p>
           <h1 class="text-2xl font-extrabold tracking-tight text-white mt-0.5">LifeSetu Guard</h1>
         </div>
-    
+        <span class="font-mono text-xs text-slate-500">GRD-01</span>
       </div>
 
       <div class="desk-surface p-6">
@@ -47,7 +48,7 @@
             <button type="submit" id="signinBtn" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold">Sign In</button>
           </form>
           <p class="mt-4 pt-3 border-t border-slate-800/80 text-xs text-slate-400 flex items-center justify-between">
-            <span>Don't have a account?</span>
+            <span>Don't have an account?</span>
             <button type="button" id="goSignup" class="text-amber-400 font-semibold hover:underline">Create Account</button>
           </p>
         </div>
@@ -70,7 +71,7 @@
             <button type="submit" id="signupBtn" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold">Continue</button>
           </form>
           <p class="mt-4 pt-3 border-t border-slate-800/80 text-xs text-slate-400 flex items-center justify-between">
-            <span>Already Registered?</span>
+            <span>Already registered?</span>
             <button type="button" id="goSignin" class="text-amber-400 font-semibold hover:underline">Sign in</button>
           </p>
         </div>
@@ -92,11 +93,7 @@
       <form id="registrationForm" class="space-y-4">
         <div>
           <label class="block font-mono text-[11px] text-slate-400 mb-1">SOCIETY</label>
-          <select id="regSociety" required class="w-full px-3 py-2 desk-inset text-sm text-white">
-            <option value="Rosewood Apartments , New Delhi">Rosewood Apartments , New Delhi</option>
-            <option value="Pocket A • New Delhi">Pocket A • New Delhi</option>
-            <option value="Sector 13 • Dwarka">Sector 13 • Dwarka</option>
-          </select>
+          <select id="regSociety" required class="w-full px-3 py-2 desk-inset text-sm text-white"></select>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -104,7 +101,7 @@
             <input type="text" id="regTower" required placeholder="Main Gate" class="w-full px-3 py-2 desk-inset text-sm text-white" />
           </div>
           <div>
-            <label class="block font-mono text-[11px] text-slate-400 mb-1">Employee Id</label>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">EMPLOYEE ID</label>
             <input type="text" id="regFlat" required placeholder="Gate-01" class="w-full px-3 py-2 desk-inset text-sm text-white" />
           </div>
         </div>
@@ -118,7 +115,7 @@
             <input type="text" id="regBackup" required placeholder="Name + phone" class="w-full px-3 py-2 desk-inset text-sm text-white" />
           </div>
         </div>
-        <button type="submit" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold">Save & Open Guard Desk</button>
+        <button type="submit" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold">Save &amp; Open Guard Desk</button>
       </form>
     </div>
   </div>
@@ -130,6 +127,7 @@
         <div class="flex items-center gap-3">
           <span class="font-extrabold text-base tracking-tight text-white">LifeSetu</span>
           <span class="font-mono text-[11px] px-2 py-0.5 bg-amber-500/15 text-amber-300 border border-amber-500/30">GUARD DESK</span>
+          <span id="headerSocietyLabel" class="text-xs text-slate-400 hidden md:inline"></span>
         </div>
         <div class="flex items-center gap-2 text-xs">
           <button type="button" id="soundBtn" class="px-2.5 py-1.5 bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 font-mono text-[11px] font-semibold">
@@ -157,6 +155,7 @@
               <span id="medAcceptedTag" class="hidden font-mono text-[10px] px-2 py-0.5 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">MEDICAL ACCEPTED</span>
             </div>
             <h2 id="opsLocText" class="text-xl font-extrabold text-white mt-1">Tower B • Flat B-402</h2>
+            <p id="opsSourceText" class="font-mono text-xs text-slate-400 mt-0.5"></p>
           </div>
           <span id="opsIdText" class="font-mono text-xs text-slate-300">#LS-0000</span>
         </div>
@@ -168,7 +167,7 @@
               <div class="text-sm font-bold text-white mt-1">Clear Main Gate</div>
               <p class="text-xs text-slate-400 mt-1">Open entry gate and route ambulance lane.</p>
             </div>
-            <button type="button" id="gateBtn" class="mt-4 w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Clear Main Gate</button>
+            <button type="button" id="gateBtn" class="mt-4 w-full py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-xs font-bold">Clear Main Gate</button>
           </div>
 
           <div class="desk-inset p-4 flex flex-col justify-between">
@@ -177,7 +176,7 @@
               <div class="text-sm font-bold text-white mt-1">Hold Tower Lift</div>
               <p class="text-xs text-slate-400 mt-1">Hold stretcher/service lift at ground lobby.</p>
             </div>
-            <button type="button" id="liftBtn" class="mt-4 w-full py-2 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">Hold & Dedicate Lift</button>
+            <button type="button" id="liftBtn" class="mt-4 w-full py-2 bg-sky-600 hover:bg-sky-500 disabled:opacity-60 text-white text-xs font-bold">Hold &amp; Dedicate Lift</button>
           </div>
         </div>
       </div>
@@ -185,13 +184,24 @@
   </div>
 
   <script type="module">
-    import { createGridClient } from './lifesetu-shared.js';
+    import { createGridClient, SOCIETIES } from './lifesetu-shared.js';
     const grid = createGridClient('guard');
+
+    const societySelect = document.getElementById('regSociety');
+    SOCIETIES.forEach((soc) => {
+      const opt = document.createElement('option');
+      opt.value = soc;
+      opt.textContent = soc;
+      societySelect.appendChild(opt);
+    });
 
     function showAuthMsg(msg) {
       const el = document.getElementById('authMsg');
       el.textContent = msg;
       el.classList.remove('hidden');
+    }
+    function clearAuthMsg() {
+      document.getElementById('authMsg').classList.add('hidden');
     }
 
     document.getElementById('soundBtn').addEventListener('click', async () => {
@@ -202,14 +212,19 @@
     document.getElementById('goSignup').onclick = () => {
       document.getElementById('signinBox').classList.add('hidden');
       document.getElementById('signupBox').classList.remove('hidden');
+      clearAuthMsg();
     };
     document.getElementById('goSignin').onclick = () => {
       document.getElementById('signupBox').classList.add('hidden');
       document.getElementById('signinBox').classList.remove('hidden');
+      clearAuthMsg();
     };
 
     document.getElementById('signupForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      clearAuthMsg();
+      const btn = document.getElementById('signupBtn');
+      btn.disabled = true;
       try {
         await grid.signUp(
           document.getElementById('signupName').value.trim(),
@@ -220,17 +235,24 @@
         openRegGate();
       } catch (err) {
         showAuthMsg(err.message || 'Sign up failed.');
+      } finally {
+        btn.disabled = false;
       }
     });
 
     document.getElementById('signinForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      clearAuthMsg();
+      const btn = document.getElementById('signinBtn');
+      btn.disabled = true;
       try {
         await grid.signIn(document.getElementById('signinEmail').value.trim(), document.getElementById('signinPassword').value);
         e.target.reset();
         grid.isRegistrationComplete() ? openApp() : openRegGate();
       } catch (err) {
         showAuthMsg(err.message || 'Invalid credentials.');
+      } finally {
+        btn.disabled = false;
       }
     });
 
@@ -261,11 +283,19 @@
     document.getElementById('regLogoutBtn').onclick = doLogout;
 
     function openRegGate() {
+      const st = grid.getState();
+      clearAuthMsg();
       document.getElementById('authGate').classList.add('hidden');
       document.getElementById('guardApp').classList.add('hidden');
       document.getElementById('registrationGate').classList.remove('hidden');
+      document.getElementById('regSociety').value = st.society;
+      document.getElementById('regTower').value = st.profile.tower || '';
+      document.getElementById('regFlat').value = st.profile.flat || '';
+      document.getElementById('regPrimary').value = st.profile.primaryContact || '';
+      document.getElementById('regBackup').value = st.profile.backupContact || '';
     }
     function openApp() {
+      clearAuthMsg();
       document.getElementById('authGate').classList.add('hidden');
       document.getElementById('registrationGate').classList.add('hidden');
       document.getElementById('guardApp').classList.remove('hidden');
@@ -289,11 +319,13 @@
       const inc = st.activeIncident;
       updateSoundButton();
       document.getElementById('userBadge').textContent = grid.getUserLabel();
+      document.getElementById('headerSocietyLabel').textContent = st.society;
       document.getElementById('noIncidentBox').classList.toggle('hidden', Boolean(inc));
       document.getElementById('activeOpsBox').classList.toggle('hidden', !inc);
 
       if (inc) {
         document.getElementById('opsLocText').textContent = `${inc.tower} • Flat ${inc.flat}`;
+        document.getElementById('opsSourceText').textContent = `${inc.source} — ${inc.triggeredAt}`;
         document.getElementById('opsIdText').textContent = `#${inc.id}`;
         document.getElementById('sirenStateTag').classList.toggle('hidden', inc.medicalAccepted);
         document.getElementById('medAcceptedTag').classList.toggle('hidden', !inc.medicalAccepted);
@@ -309,7 +341,8 @@
     }
 
     grid.onStateChange(render);
-    grid.initAuth((user) => {
+    grid.initAuth((user, errMsg) => {
+      if (errMsg) showAuthMsg(errMsg);
       if (user) grid.isRegistrationComplete() ? openApp() : openRegGate();
     });
   </script>
