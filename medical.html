@@ -18,8 +18,20 @@
     .desk-inset { background: #0c111c; border: 1px solid #192234; }
     @media print {
       body * { visibility: hidden; }
-      #handoverCard, #handoverCard * { visibility: visible; }
-      #handoverCard { position: fixed; left: 0; top: 0; width: 100%; background: #fff !important; color: #111 !important; padding: 24px; }
+      #handoverCard, #handoverCard * {
+        visibility: visible;
+        color: #111 !important;
+        background: transparent !important;
+        border-color: #cbd5e1 !important;
+      }
+      #handoverCard {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #fff !important;
+        padding: 24px;
+      }
     }
   </style>
 </head>
@@ -34,7 +46,7 @@
           <p class="font-mono text-[11px] uppercase tracking-widest text-sky-400">Medical Responder</p>
           <h1 class="text-2xl font-extrabold tracking-tight text-white mt-0.5">LifeSetu Medical</h1>
         </div>
-      
+        <span class="font-mono text-xs text-slate-500">MED-01</span>
       </div>
 
       <div class="desk-surface p-6">
@@ -63,7 +75,7 @@
           <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-4">Register</h2>
           <form id="signupForm" class="space-y-3.5">
             <div>
-              <label class="block font-mono text-[11px] text-slate-400 mb-1">FULL NAME & ROLE</label>
+              <label class="block font-mono text-[11px] text-slate-400 mb-1">FULL NAME &amp; ROLE</label>
               <input type="text" id="signupName" required placeholder="Responder A. Roy" class="w-full px-3 py-2 desk-inset text-sm text-white" />
             </div>
             <div>
@@ -91,7 +103,7 @@
       <div class="flex items-center justify-between pb-3 mb-5 border-b border-slate-800">
         <div>
           <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">Required Setup</span>
-          <h2 class="text-xl font-extrabold text-white mt-0.5">Lifesetu Medical</h2>
+          <h2 class="text-xl font-extrabold text-white mt-0.5">LifeSetu Medical</h2>
         </div>
         <button type="button" id="regLogoutBtn" class="font-mono text-xs text-slate-400 hover:text-rose-400">Log out</button>
       </div>
@@ -99,25 +111,19 @@
       <form id="registrationForm" class="space-y-4">
         <div>
           <label class="block font-mono text-[11px] text-slate-400 mb-1">SOCIETY</label>
-          <select id="regSociety" required class="w-full px-3 py-2 desk-inset text-sm text-white">
-            <option value="Rosewood Apartments">Rosewood Apartments/option>
-
-          </select>
+          <select id="regSociety" required class="w-full px-3 py-2 desk-inset text-sm text-white"></select>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block font-mono text-[11px] text-slate-400 mb-1">Medical Registration Number</label>
-            <input type="text" id="regTower" required placeholder="Tower B" class="w-full px-3 py-2 desk-inset text-sm text-white" />
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">MEDICAL REGISTRATION NUMBER</label>
+            <input type="text" id="regMedNo" required placeholder="MCI-123456" class="w-full px-3 py-2 desk-inset text-sm text-white" />
           </div>
-          <div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block font-mono text-[11px] text-slate-400 mb-1">PHONE</label>
             <input type="text" id="regPrimary" required placeholder="+91 ..." class="w-full px-3 py-2 desk-inset text-sm text-white" />
           </div>
-          <div>
-        <button type="submit" class="w-full py-2.5 bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-extrabold">Save & Open Medical Desk</button>
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-extrabold">Save &amp; Open Medical Desk</button>
       </form>
     </div>
   </div>
@@ -129,6 +135,7 @@
         <div class="flex items-center gap-3">
           <span class="font-extrabold text-base tracking-tight text-white">LifeSetu</span>
           <span class="font-mono text-[11px] px-2 py-0.5 bg-sky-500/15 text-sky-300 border border-sky-500/30">MEDICAL</span>
+          <span id="headerSocietyLabel" class="text-xs text-slate-400 hidden md:inline"></span>
         </div>
         <div class="flex items-center gap-2 text-xs">
           <button type="button" id="soundBtn" class="px-2.5 py-1.5 bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 font-mono text-[11px] font-semibold">
@@ -153,11 +160,12 @@
             <div>
               <div class="flex items-center gap-2">
                 <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-rose-600 text-white">ACTIVE SOS</span>
-               
+                <span id="alertIdText" class="font-mono text-xs font-bold text-rose-300">#LS-0000</span>
                 <span id="sirenStateTag" class="font-mono text-[10px] px-2 py-0.5 bg-amber-500/15 text-amber-300 border border-amber-500/30">ALARM LOOPING</span>
               </div>
               <h2 id="alertLocText" class="text-xl font-extrabold text-white mt-2">Tower B • Flat B-402</h2>
               <p id="alertSourceText" class="font-mono text-xs text-slate-400 mt-0.5">Resident SOS Button</p>
+              <p id="alertContactText" class="font-mono text-xs text-slate-300 mt-1"></p>
             </div>
             <div>
               <button type="button" id="acceptBtn" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs font-extrabold uppercase">Accept Dispatch</button>
@@ -168,9 +176,9 @@
           <div class="desk-inset p-4 space-y-2 text-xs">
             <div class="font-mono text-[10px] uppercase tracking-wider text-sky-400">Consented Resident Health Info</div>
             <div id="consentContent" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              <div><span class="text-slate-400">Blood:</span> <strong id="medBlood" class="font-mono text-white">B+</strong></div>
-              <div><span class="text-slate-400">Allergies:</span> <strong id="medAllergies" class="text-amber-300">None</strong></div>
-              <div><span class="text-slate-400">Notes:</span> <strong id="medConditions" class="text-slate-200">None</strong></div>
+              <div><span class="text-slate-400">Blood:</span> <strong id="medBlood" class="font-mono text-white">Unknown</strong></div>
+              <div><span class="text-slate-400">Allergies:</span> <strong id="medAllergies" class="text-amber-300">None reported</strong></div>
+              <div><span class="text-slate-400">Notes:</span> <strong id="medConditions" class="text-slate-200">None reported</strong></div>
             </div>
             <div id="noConsentBanner" class="hidden text-amber-300">Health vault sharing disabled by resident.</div>
           </div>
@@ -190,7 +198,7 @@
 
           <div class="flex justify-end pt-2">
             <button type="button" id="completeHandoverBtn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-              Complete Handover & Close
+              Complete Handover &amp; Close
             </button>
           </div>
         </div>
@@ -202,22 +210,36 @@
           <button type="button" onclick="window.print()" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-[11px]">Print</button>
         </div>
         <div class="desk-inset p-3.5 text-xs space-y-2 font-mono">
-          <div><span class="text-slate-400">LOC:</span> <strong id="hoLoc" class="text-white">Tower B • Flat B-402</strong></div>
+          <div><span class="text-slate-400">LOC:</span> <strong id="hoLoc" class="text-white">No active incident</strong></div>
           <div><span class="text-slate-400">STATE:</span> <strong id="hoStatus" class="text-emerald-400">STANDBY</strong></div>
           <div><span class="text-slate-400">RESP:</span> <strong id="hoResp" class="text-slate-200">Unassigned</strong></div>
+          <div><span class="text-slate-400">BLOOD:</span> <strong id="hoBlood" class="text-slate-200">—</strong></div>
+          <div><span class="text-slate-400">ALLERGIES:</span> <strong id="hoAllergies" class="text-slate-200">—</strong></div>
         </div>
       </aside>
     </main>
   </div>
 
   <script type="module">
-    import { createGridClient } from './lifesetu-shared.js';
+    import { createGridClient, SOCIETIES } from './lifesetu-shared.js';
     const grid = createGridClient('medical');
+    let lastCheckedIncidentId = null;
+
+    const societySelect = document.getElementById('regSociety');
+    SOCIETIES.forEach((soc) => {
+      const opt = document.createElement('option');
+      opt.value = soc;
+      opt.textContent = soc;
+      societySelect.appendChild(opt);
+    });
 
     function showAuthMsg(msg) {
       const el = document.getElementById('authMsg');
       el.textContent = msg;
       el.classList.remove('hidden');
+    }
+    function clearAuthMsg() {
+      document.getElementById('authMsg').classList.add('hidden');
     }
 
     document.getElementById('soundBtn').addEventListener('click', async () => {
@@ -228,14 +250,19 @@
     document.getElementById('goSignup').onclick = () => {
       document.getElementById('signinBox').classList.add('hidden');
       document.getElementById('signupBox').classList.remove('hidden');
+      clearAuthMsg();
     };
     document.getElementById('goSignin').onclick = () => {
       document.getElementById('signupBox').classList.add('hidden');
       document.getElementById('signinBox').classList.remove('hidden');
+      clearAuthMsg();
     };
 
     document.getElementById('signupForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      clearAuthMsg();
+      const btn = document.getElementById('signupBtn');
+      btn.disabled = true;
       try {
         await grid.signUp(
           document.getElementById('signupName').value.trim(),
@@ -246,17 +273,24 @@
         openRegGate();
       } catch (err) {
         showAuthMsg(err.message || 'Sign up failed.');
+      } finally {
+        btn.disabled = false;
       }
     });
 
     document.getElementById('signinForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      clearAuthMsg();
+      const btn = document.getElementById('signinBtn');
+      btn.disabled = true;
       try {
         await grid.signIn(document.getElementById('signinEmail').value.trim(), document.getElementById('signinPassword').value);
         e.target.reset();
         grid.isRegistrationComplete() ? openApp() : openRegGate();
       } catch (err) {
         showAuthMsg(err.message || 'Invalid credentials.');
+      } finally {
+        btn.disabled = false;
       }
     });
 
@@ -266,10 +300,8 @@
       await grid.saveRegistration({
         ...prev,
         society: document.getElementById('regSociety').value,
-        tower: document.getElementById('regTower').value.trim(),
-        flat: document.getElementById('regFlat').value.trim(),
-        primaryContact: document.getElementById('regPrimary').value.trim(),
-        backupContact: document.getElementById('regBackup').value.trim()
+        medRegNo: document.getElementById('regMedNo').value.trim(),
+        primaryContact: document.getElementById('regPrimary').value.trim()
       });
       openApp();
     });
@@ -293,11 +325,17 @@
     document.getElementById('regLogoutBtn').onclick = doLogout;
 
     function openRegGate() {
+      const st = grid.getState();
+      clearAuthMsg();
       document.getElementById('authGate').classList.add('hidden');
       document.getElementById('medicalApp').classList.add('hidden');
       document.getElementById('registrationGate').classList.remove('hidden');
+      document.getElementById('regSociety').value = st.society;
+      document.getElementById('regMedNo').value = st.profile.medRegNo || st.profile.tower || '';
+      document.getElementById('regPrimary').value = st.profile.primaryContact || '';
     }
     function openApp() {
+      clearAuthMsg();
       document.getElementById('authGate').classList.add('hidden');
       document.getElementById('registrationGate').classList.add('hidden');
       document.getElementById('medicalApp').classList.remove('hidden');
@@ -321,36 +359,51 @@
       const inc = st.activeIncident;
       updateSoundButton();
       document.getElementById('userBadge').textContent = grid.getUserLabel();
+      document.getElementById('headerSocietyLabel').textContent = st.society;
       document.getElementById('noAlertCard').classList.toggle('hidden', Boolean(inc));
       document.getElementById('alertCard').classList.toggle('hidden', !inc);
+
+      const currentId = inc ? inc.id : null;
+      if (currentId !== lastCheckedIncidentId) {
+        lastCheckedIncidentId = currentId;
+        document.querySelectorAll('.med-chk').forEach((chk) => { chk.checked = false; });
+      }
 
       if (inc) {
         document.getElementById('alertIdText').textContent = `#${inc.id}`;
         document.getElementById('alertLocText').textContent = `${inc.tower} • Flat ${inc.flat}`;
         document.getElementById('alertSourceText').textContent = `${inc.source} — ${inc.triggeredAt}`;
+        document.getElementById('alertContactText').textContent = inc.primaryContact
+          ? `Resident: ${inc.triggeredByName || 'Resident'} • ${inc.primaryContact}`
+          : '';
         document.getElementById('acceptBtn').classList.toggle('hidden', inc.medicalAccepted);
         document.getElementById('acceptedPill').classList.toggle('hidden', !inc.medicalAccepted);
         document.getElementById('sirenStateTag').classList.toggle('hidden', inc.medicalAccepted);
 
-        const hasConsent = st.profile.consentEnabled !== false;
+        const hasConsent = inc.healthConsent !== false;
         document.getElementById('consentContent').classList.toggle('hidden', !hasConsent);
         document.getElementById('noConsentBanner').classList.toggle('hidden', hasConsent);
-        document.getElementById('medBlood').textContent = st.profile.bloodGroup || 'B+';
-        document.getElementById('medAllergies').textContent = st.profile.allergies || 'None';
-        document.getElementById('medConditions').textContent = st.profile.conditions || 'None';
+        document.getElementById('medBlood').textContent = hasConsent ? (inc.bloodGroup || 'Unknown') : 'Withheld';
+        document.getElementById('medAllergies').textContent = hasConsent ? (inc.allergies || 'None reported') : 'Withheld';
+        document.getElementById('medConditions').textContent = hasConsent ? (inc.conditions || 'None reported') : 'Withheld';
 
         document.getElementById('hoLoc').textContent = `${inc.tower} • Flat ${inc.flat}`;
         document.getElementById('hoStatus').textContent = `ACTIVE (${inc.id})`;
         document.getElementById('hoResp').textContent = inc.medicalStaffName || 'Pending';
+        document.getElementById('hoBlood').textContent = hasConsent ? (inc.bloodGroup || 'Unknown') : 'Consent disabled';
+        document.getElementById('hoAllergies').textContent = hasConsent ? (inc.allergies || 'None') : 'Consent disabled';
       } else {
-        document.getElementById('hoLoc').textContent = `${st.profile.tower || 'Tower'} • ${st.profile.flat || 'Flat'}`;
+        document.getElementById('hoLoc').textContent = 'No active incident';
         document.getElementById('hoStatus').textContent = 'STANDBY';
         document.getElementById('hoResp').textContent = 'Unassigned';
+        document.getElementById('hoBlood').textContent = '—';
+        document.getElementById('hoAllergies').textContent = '—';
       }
     }
 
     grid.onStateChange(render);
-    grid.initAuth((user) => {
+    grid.initAuth((user, errMsg) => {
+      if (errMsg) showAuthMsg(errMsg);
       if (user) grid.isRegistrationComplete() ? openApp() : openRegGate();
     });
   </script>
