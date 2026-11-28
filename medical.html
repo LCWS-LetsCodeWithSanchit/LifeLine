@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LifeSetu — Medical Desk</title>
+  <title>LifeSetu — Medical Help</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script>
@@ -34,14 +34,14 @@
           <p class="font-mono text-[11px] uppercase tracking-widest text-sky-400">Medical Responder</p>
           <h1 class="text-2xl font-extrabold tracking-tight text-white mt-0.5">LifeSetu Medical</h1>
         </div>
-        <span class="font-mono text-xs text-slate-500">MED-01</span>
+      
       </div>
 
       <div class="desk-surface p-6">
         <div id="authMsg" class="hidden mb-4 px-3 py-2 text-xs font-medium bg-rose-950/70 border border-rose-500/40 text-rose-300"></div>
 
         <div id="signinBox">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-4">Medical staff sign in</h2>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-4">Sign In</h2>
           <form id="signinForm" class="space-y-3.5">
             <div>
               <label class="block font-mono text-[11px] text-slate-400 mb-1">EMAIL</label>
@@ -60,7 +60,7 @@
         </div>
 
         <div id="signupBox" class="hidden">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-4">Register responder</h2>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-4">Register</h2>
           <form id="signupForm" class="space-y-3.5">
             <div>
               <label class="block font-mono text-[11px] text-slate-400 mb-1">FULL NAME & ROLE</label>
@@ -91,7 +91,7 @@
       <div class="flex items-center justify-between pb-3 mb-5 border-b border-slate-800">
         <div>
           <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">Required Setup</span>
-          <h2 class="text-xl font-extrabold text-white mt-0.5">Duty Zone & Station</h2>
+          <h2 class="text-xl font-extrabold text-white mt-0.5">Lifesetu Medical</h2>
         </div>
         <button type="button" id="regLogoutBtn" class="font-mono text-xs text-slate-400 hover:text-rose-400">Log out</button>
       </div>
@@ -100,31 +100,23 @@
         <div>
           <label class="block font-mono text-[11px] text-slate-400 mb-1">SOCIETY</label>
           <select id="regSociety" required class="w-full px-3 py-2 desk-inset text-sm text-white">
-            <option value="Greenwood Heights • Greater Noida">Greenwood Heights • Greater Noida</option>
-            <option value="ATS Paradiso • Sector Chi-04">ATS Paradiso • Sector Chi-04</option>
-            <option value="Jaypee Greens • Knowledge Park">Jaypee Greens • Knowledge Park</option>
+            <option value="Rosewood Apartments">Rosewood Apartments/option>
+
           </select>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block font-mono text-[11px] text-slate-400 mb-1">ZONE / TOWER</label>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">Medical Registration Number</label>
             <input type="text" id="regTower" required placeholder="Tower B" class="w-full px-3 py-2 desk-inset text-sm text-white" />
           </div>
           <div>
-            <label class="block font-mono text-[11px] text-slate-400 mb-1">STATION / BAY</label>
-            <input type="text" id="regFlat" required placeholder="Med Bay B" class="w-full px-3 py-2 desk-inset text-sm text-white" />
-          </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block font-mono text-[11px] text-slate-400 mb-1">DISPATCH PHONE</label>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">PHONE</label>
             <input type="text" id="regPrimary" required placeholder="+91 ..." class="w-full px-3 py-2 desk-inset text-sm text-white" />
           </div>
           <div>
-            <label class="block font-mono text-[11px] text-slate-400 mb-1">SHIFT BACKUP</label>
-            <input type="text" id="regBackup" required placeholder="Backup name + phone" class="w-full px-3 py-2 desk-inset text-sm text-white" />
-          </div>
-        </div>
         <button type="submit" class="w-full py-2.5 bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-extrabold">Save & Open Medical Desk</button>
       </form>
     </div>
@@ -161,7 +153,7 @@
             <div>
               <div class="flex items-center gap-2">
                 <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-rose-600 text-white">ACTIVE SOS</span>
-                <span id="alertIdText" class="font-mono text-xs text-slate-300">#LS-0000</span>
+               
                 <span id="sirenStateTag" class="font-mono text-[10px] px-2 py-0.5 bg-amber-500/15 text-amber-300 border border-amber-500/30">ALARM LOOPING</span>
               </div>
               <h2 id="alertLocText" class="text-xl font-extrabold text-white mt-2">Tower B • Flat B-402</h2>
@@ -169,7 +161,7 @@
             </div>
             <div>
               <button type="button" id="acceptBtn" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs font-extrabold uppercase">Accept Dispatch</button>
-              <span id="acceptedPill" class="hidden px-3 py-1.5 bg-emerald-500/15 border border-emerald-500/40 font-mono text-xs text-emerald-300">Accepted • En Route</span>
+              <span id="acceptedPill" class="hidden px-3 py-1.5 bg-emerald-500/15 border border-emerald-500/40 font-mono text-xs text-emerald-300">Accepted</span>
             </div>
           </div>
 
